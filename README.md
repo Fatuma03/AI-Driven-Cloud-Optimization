@@ -59,5 +59,47 @@ These results are preliminary and based on one deployment.
 ## Future Work
 Integrate workload predictions with dynamic VM consolidation and evaluate energy consumption, SLA violations and resource utilization.
 
-## Last Updated
-November 29, 2026
+## Reproducibility Instructions
+
+### Environment
+Python 3.14.7 was used for the forecasting experiments.
+
+Install the required Python libraries:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Dataset Preparation
+The Microsoft Azure VM workload traces are not included
+in this repository due to their large file sizes.
+
+Create the following directories:
+- data/raw/
+- data/processed/
+
+Place the 28 compressed CPU reading files and corresponding
+VM metadata in the data/raw/ directory.
+
+### Running the Experiments
+
+Launch JupyterLab:
+
+```bash
+python -m jupyter lab
+```
+
+Run the notebooks in the following order:
+
+1. Azure Data Preprocessing
+2. Workload Exploration
+3. Forecasting Experiments
+
+The forecasting notebook uses chronological training and
+testing splits. Linear Regression is deterministic for
+the experimental configuration used.
+
+The generated research graphs are stored in the
+notebooks directory.
+
+Full end-to-end reproducibility verification is pending.
